@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RQG Sorcery Studio — English</title>
+<style>
+:root{
+ --bg:#0d1117;--panel:#151b23;--panel2:#1b2430;--line:#2c3948;
+ --text:#edf2f7;--muted:#9eabb9;--accent:#d9a441;--accent2:#f2c96d;
+ --ok:#59c58d;--bad:#ef6b73;--warn:#e9b95d;--shadow:0 18px 50px rgba(0,0,0,.28)
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 20% 0,#182230 0,#0d1117 42%);color:var(--text);
+font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.45}
+button,input,select{font:inherit}
+.app{max-width:1480px;margin:auto;padding:20px}
+header{display:flex;gap:18px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.brand h1{font-size:clamp(24px,3vw,38px);margin:0;letter-spacing:-.03em}
+.brand p{margin:4px 0 0;color:var(--muted)}
+.badge{border:1px solid #5a4828;background:#211b11;color:var(--accent2);padding:7px 11px;border-radius:999px;font-size:13px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:16px;align-items:start}
+@media(max-width:1050px){.layout{grid-template-columns:1fr}.result{position:static!important}}
+.card{background:linear-gradient(180deg,rgba(27,36,48,.97),rgba(21,27,35,.97));border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.cardHead{padding:15px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cardHead h2{font-size:16px;margin:0}.body{padding:18px}
+.steps{display:grid;gap:14px}
+.step{border:1px solid var(--line);border-radius:15px;background:rgba(8,12,17,.2);overflow:hidden}
+.stepTitle{padding:12px 14px;display:flex;align-items:center;gap:10px;font-weight:750}
+.num{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:#2b2315;color:var(--accent2);border:1px solid #65502b;font-size:13px}
+.stepBody{padding:0 14px 14px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:760px){.grid,.grid2{grid-template-columns:1fr}}
+label{display:block;color:var(--muted);font-size:12px;margin:0 0 5px}
+input,select{width:100%;background:#0f151c;color:var(--text);border:1px solid #344252;border-radius:10px;padding:10px 11px;outline:none}
+input:focus,select:focus{border-color:#8d6c32;box-shadow:0 0 0 3px rgba(217,164,65,.12)}
+select:disabled,input:disabled{opacity:.45}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.toggle{display:flex;align-items:center;gap:9px;cursor:pointer}.toggle input{width:auto}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.chip{font-size:12px;padding:5px 8px;border-radius:999px;background:#101820;border:1px solid var(--line);color:#c8d2dd}
+.hint{color:var(--muted);font-size:12px;margin-top:8px}
+.spellBox{padding:14px;border:1px solid #5b4929;background:linear-gradient(135deg,#211b11,#151b23);border-radius:13px;margin-top:10px}
+.spellBox h3{margin:0 0 5px;color:var(--accent2)}.spellBox p{margin:0;color:#d7dde5;font-size:13px}
+.result{position:sticky;top:16px}.hero{padding:18px}
+.status{display:flex;align-items:center;gap:10px;padding:12px 13px;border-radius:12px;font-weight:800}
+.status.ok{background:rgba(89,197,141,.12);border:1px solid rgba(89,197,141,.4);color:#8fe1b3}
+.status.bad{background:rgba(239,107,115,.1);border:1px solid rgba(239,107,115,.38);color:#ff9da4}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.metric{padding:13px;border:1px solid var(--line);border-radius:12px;background:#10161d}
+.metric span{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em}.metric strong{display:block;font-size:23px;margin-top:2px}
+.breakdown{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}.line{display:flex;justify-content:space-between;gap:15px;padding:5px 0;font-size:13px}.line b{text-align:right}
+.reason{margin-top:10px;padding:10px;border-radius:10px;background:#10161d;border:1px solid var(--line);font-size:12px;color:#c9d2dc}
+.reason.bad{border-color:rgba(239,107,115,.35);color:#ffb3b8}
+.hr{border:1px solid #604c2c;background:#211b11;border-radius:12px;padding:12px;margin-top:10px}
+.hrTop{display:flex;justify-content:space-between;align-items:center;gap:10px}.hr small{color:#cdbb96}
+details{border-top:1px solid var(--line)}
+.hrDetails{margin-top:11px;border:1px solid #5b4929;border-radius:10px;background:#17140e}
+.hrDetails summary{padding:10px 12px;color:var(--accent2)}
+.hrDetails .detailsBody{padding:0 12px 10px;color:#d5d9de}
+.hrDetails p{margin:8px 0}summary{cursor:pointer;padding:14px 18px;color:#cdd6df;font-weight:700}
+details .detailsBody{padding:0 18px 18px;color:#cbd4dd;font-size:13px}
+.footer{color:var(--muted);font-size:11px;text-align:center;padding:18px}
+.pill{padding:4px 7px;border-radius:999px;font-size:11px;border:1px solid var(--line);color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand"><h1>RQG Sorcery Studio <span style='font-size:.45em;color:var(--muted)'>EN</span></h1><p>Instant MP, Free INT, and Strike Rank calculation — RAW + optional House Rules.</p></div>
+ <span class="badge">UNOFFICIAL FAN-MADE WEB TOOL</span>
+</header>
+<div class="layout">
+<main class="card">
+ <div class="cardHead"><h2>Build the spell</h2><span class="pill">updates in real time</span></div>
+ <div class="body steps">
+  <section class="step">
+   <div class="stepTitle"><span class="num">1</span>Spell</div>
+   <div class="stepBody">
+    <div class="grid2">
+     <div><label>Spell</label><select id="spell"></select></div>
+     <div><label>Base casting chance</label><input id="skill" type="number" min="0" max="200" value="85"></div>
+    </div>
+    <div id="spellInfo" class="spellBox"></div>
+   </div>
+  </section>
+
+  <section class="step">
+   <div class="stepTitle"><span class="num">2</span>Sorcerer & resources</div>
+   <div class="stepBody">
+    <div class="grid">
+     <div><label>Available Free INT</label><input id="freeInt" type="number" min="0" value="22"></div>
+     <div><label>DEX SR</label><input id="dexSr" type="number" min="0" value="3"></div>
+     <div><label>Own MP (POW)</label><input id="ownMp" type="number" min="0" value="18"></div>
+     <div><label>Familiar MP</label><input id="familiarMp" type="number" min="0" value="0"></div>
+     <div><label>Trinket / storage MP</label><input id="trinketMp" type="number" min="0" value="4"></div>
+     <div><label>Spirit MP</label><input id="spiritMp" type="number" min="0" value="0"></div>
+    </div>
+   </div>
+  </section>
+
+  <section class="step">
+   <div class="stepTitle"><span class="num">3</span>Runes & Techniques</div>
+   <div class="stepBody">
+    <div id="requirements" class="grid2"></div>
+    <div class="hint">The engine distinguishes mastered, opposite/Insight, and unmastered requirements. Penalties automatically affect MP and SR.</div>
+   </div>
+  </section>
+
+  <section class="step">
+   <div class="stepTitle"><span class="num">4</span>Manipulations</div>
+   <div class="stepBody">
+    <div class="grid">
+     <div><label>Strength</label><select id="strength"></select></div>
+     <div><label>Range</label><select id="range"></select></div>
+     <div><label>Duration</label><select id="duration"></select></div>
+    </div>
+    <div id="manipHint" class="hint"></div>
+   </div>
+  </section>
+
+  <section class="step">
+   <div class="stepTitle"><span class="num">5</span>Casting modifiers</div>
+   <div class="stepBody">
+    <div class="grid">
+     <div><label>Generic bonus/penalty %</label><input id="bonus" type="number" value="0"></div>
+     <div><label>Components</label><select id="sulfur"><option value="0">No</option><option value="10">Yes, +10%</option></select></div>
+     <div><label>Trinkets</label><select id="medallion"><option value="0">No</option><option value="20">Yes, +20%</option></select></div>
+    </div>
+   </div>
+  </section>
+
+  <section class="step">
+   <div class="stepTitle"><span class="num">6</span>House Rules</div>
+   <div class="stepBody">
+    <div class="hr">
+     <div class="hrTop"><div><b>House Rules enabled</b><br><small>Turn them off to see the RAW calculation.</small></div>
+       <label class="toggle"><input id="house" type="checkbox" checked> ON</label></div>
+     <div class="grid2" style="margin-top:10px">
+      <div><label>Inscribed spell?</label><select id="inscribed"><option value="0">No</option><option value="1">Yes — 1 POW inscription</option></select></div>
+      <div><label>Extra POW for acceleration (0–4)</label><select id="speedPow"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+     </div>
+     <div class="hint">HR acceleration: only for an inscribed spell; −3 SR per extra POW, maximum −12 SR. RAW Inscription alone does not reduce MP or SR.</div>
+<details class="hrDetails">
+ <summary>What do these House Rules change?</summary>
+ <div class="detailsBody">
+  <p><b>Manipulation cost:</b> while House Rules are enabled, each added Strength, Range, or Duration level costs <b>1 MP</b>. Penalties caused by required unmastered/opposite Runes or Techniques are still retained.</p>
+  <p><b>Manipulation casting time:</b> each added manipulation level adds <b>1 SR</b> instead of the RAW extra-MP timing calculation used when House Rules are disabled.</p>
+  <p><b>Spirit MP:</b> MP actually drawn from spirits add <b>2 SR per MP</b>.</p>
+  <p><b>Inscription acceleration:</b> an inscribed spell may receive up to <b>4 additional POW</b>; each extra POW reduces casting time by <b>3 SR</b>, to a maximum reduction of <b>12 SR</b>. This acceleration is a House Rule and is separate from the normal RAW Inscription.</p>
+  <p><b>Range above Intensity 20:</b> values above the official table's Intensity 20 are an <b>extended House Rule progression</b>.</p>
+  <p><b>12 SR base round:</b> this is <b>not</b> a House Rule. The program displays one melee round numerically as 12 SR to make the final timing easier to read.</p>
+ </div>
+</details>
+    </div>
+   </div>
+  </section>
+ </div>
+
+ <details open><summary>Spell summary & clarifications</summary><div id="longDesc" class="detailsBody"></div></details>
+</main>
+
+<aside class="card result">
+ <div class="cardHead"><h2>Result</h2><span id="mode" class="pill">HR</span></div>
+ <div class="hero">
+  <div id="status" class="status ok">✓ Castable</div>
+  <div class="big">
+   <div class="metric"><span>Total cost</span><strong id="mpTotal">— MP</strong></div>
+   <div class="metric"><span>Total time</span><strong id="srTotal">— SR</strong></div>
+   <div class="metric"><span>Final chance</span><strong id="chance">—%</strong></div>
+   <div class="metric"><span>Free INT used</span><strong id="fiUsed">—</strong></div>
+  </div>
+  <div class="breakdown">
+   <div class="line"><span>Effective base cost</span><b id="baseCost">—</b></div>
+   <div class="line"><span>Manipulations</span><b id="manipCost">—</b></div>
+   <div class="line"><span>Normal MP available</span><b id="normalAvail">—</b></div>
+   <div class="line"><span>Spirit MP</span><b id="spiritAvail">—</b></div>
+   <div class="line"><span>Base round</span><b>12 SR</b></div>
+   <div class="line"><span>DEX SR</span><b id="dexOut">—</b></div>
+   <div class="line"><span>Extra spell SR</span><b id="extraSr">—</b></div>
+   <div class="line"><span>HR inscription reduction</span><b id="speedOut">—</b></div>
+  </div>
+  <div id="why" class="reason"></div>
+ </div>
+</aside>
+</div>
+<div style="max-width:1100px;margin:18px auto 0;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:rgba(15,21,28,.75);color:var(--muted);font-size:11px;line-height:1.5">
+<b style="color:var(--text)">Fan Material Notice</b><br>
+This website uses trademarks and/or copyrights owned by Chaosium Inc/Moon Design Publications LLC, which are used under Chaosium Inc’s Fan Material Policy. We are expressly prohibited from charging you to use or access this content. This website is not published, endorsed, or specifically approved by Chaosium Inc. For more information about Chaosium Inc’s products, please visit www.chaosium.com.
+<br><br>
+RuneQuest and Glorantha are registered trademarks of Moon Design Publications LLC. This tool is free, non-commercial, and unofficial. No Chaosium or Moon Design logos are used.
+</div>
+<div class="footer">Unofficial fan-made web tool for RuneQuest: Roleplaying in Glorantha. Free and non-commercial. RAW and House Rules are visually separated.</div>
+</div>
+<script>
+const SPELLS_RAW={"Accelerate Healing": {"cost": 2, "range": "Ranged", "type": "Passive", "duration": "Temporal", "effect": "Aumenta il ritmo di guarigione; l'effetto cresce con la Strength.", "calc": "healing"}, "Animate Dead": {"cost": 4, "range": "Ranged", "type": "Active", "duration": "Temporal", "effect": "Anima un cadavere. Ogni punto di Strength può fornire capacità di animazione basata su SIZ o STR.", "calc": "animate"}, "Attract Magic": {"cost": 2, "range": "Ranged", "type": "Passive", "duration": "Temporal", "effect": "Devia verso il bersaglio magie a distanza nell'area se la Strength supera l'intensità della spell.", "calc": "none"}, "Attract Missiles": {"cost": 4, "range": "Ranged", "type": "Active", "duration": "Temporal", "effect": "Può deviare i proiettili che attraversano il raggio verso il bersaglio; la probabilità dipende dalla Strength.", "calc": "missiles"}, "Attract Spirits": {"cost": 2, "range": "Ranged", "type": "Active", "duration": "Temporal", "effect": "Può costringere spirits offensivi nell'area ad attaccare il bersaglio, confrontando MP e Strength.", "calc": "none"}, "Boon of Kargan Tor": {"cost": 2, "range": "Touch", "type": "Passive", "duration": "Temporal", "effect": "Incanta un'arma aumentando il danno per tutta la duration.", "calc": "boon"}, "Call Cold": {"cost": 2, "range": "Ranged", "type": "Passive", "duration": "Temporal", "effect": "Abbassa la temperatura nell'area coperta dal Range.", "calc": "cold"}, "Call Light": {"cost": 2, "range": "Ranged", "type": "Passive", "duration": "Temporal", "effect": "Genera luce; intensità luminosa crescente con la Strength.", "calc": "light"}, "Calm Water": {"cost": 3, "range": "Ranged", "type": "Active", "duration": "Temporal", "effect": "Calma acqua, vento efficace sull'acqua e corrente; l'effetto cresce con la Strength.", "calc": "calm"}, "Castback": {"cost": 4, "range": "Ranged", "type": "Passive", "duration": "Temporal", "effect": "Può riflettere una spell offensiva che non supera la resistenza del bersaglio, se abbastanza forte.", "calc": "none"}, "Conflagration": {"cost": 2, "range": "Ranged", "type": "Active", "duration": "Temporal", "effect": "Crea un fuoco immobile. Strength 1–3: candela; 4–7: torcia; 8+: piccolo fuoco da forgia. Oltre 8 aumenta il calore, non l’area. Può propagarsi a materiale infiammabile.", "calc": "conflagration"}, "Create Hallucination": {"cost": 2, "range": "Ranged", "type": "Active", "duration": "Temporal", "effect": "Crea per un singolo bersaglio un'illusione multisensoriale; richiede di superarne il POW.", "calc": "none"}, "Create Image": {"cost": 3, "range": "Ranged", "type": "Active", "duration": "Temporal", "effect": "Crea un'immagine illusoria; dimensione/opacità dipendono dalla Strength.", "calc": "image"}, "Create Odor": {"cost": 3, "range": "Ranged", "type": "Active", "duration": "Temporal", "effect": "Crea un odore illusorio; intensità e possibili effetti offensivi dipendono dalla Strength.", "calc": "none"}, "Create Sensation": {"cost": 3, "range": "Ranged", "type": "Active", "duration": "Temporal", "effect": "Crea una sensazione/forza illusoria con SIZ e STR legate alla Strength.", "calc": "sensation"}, "Create Sound": {"cost": 3, "range": "Ranged", "type": "Active", "duration": "Temporal", "effect": "Crea suoni illusori; il volume cresce con la Strength.", "calc": "sound"}, "Create Taste": {"cost": 3, "range": "Ranged", "type": "Active", "duration": "Temporal", "effect": "Crea sapori illusori; può causare nausea se used offensivamente.", "calc": "none"}, "Create Wall of Flames": {"cost": 2, "range": "Ranged", "type": "Active", "duration": "Temporal", "effect": "Crea una parete di fuoco; area e danno dipendono dalla Strength.", "calc": "wallfire"}, "Dampen Damage": {"cost": 2, "range": "Ranged", "type": "Active", "duration": "Temporal", "effect": "Riduce il danno base di un'arma al minimo tirabile se la Strength è sufficiente.", "calc": "none"}, "Disappear": {"cost": 4, "range": "Ranged", "type": "Active", "duration": "Temporal", "effect": "Rende il bersaglio visivamente trasparente. La capacità di coprire SIZ cresce con la Strength.", "calc": "disappear"}, "Dominate (humanoid)": {"cost": 2, "range": "Ranged", "type": "Active", "duration": "Temporal", "effect": "Domina una specie umanoide; la Strength richiesta dipende dai MP del bersaglio e dalla specie corretta.", "calc": "none"}, "Dominate (animal)": {"cost": 2, "range": "Ranged", "type": "Active", "duration": "Temporal", "effect": "Domina una specie animale; la Strength richiesta dipende dai MP del bersaglio e dalla specie corretta.", "calc": "none"}, "Dominate (spirit)": {"cost": 2, "range": "Ranged", "type": "Active", "duration": "Temporal", "effect": "Domina uno spirito; la Strength richiesta dipende dai MP e dal tipo corretto.", "calc": "none"}, "Dominate (elemental)": {"cost": 3, "range": "Ranged", "type": "Active", "duration": "Temporal", "effect": "Domina un elementale; la Strength richiesta dipende dai MP e dall'elemento corretto.", "calc": "none"}, "Drain Soul": {"cost": 2, "range": "Ranged", "type": "Instant", "duration": "Instant", "effect": "Riduce i Magic Point del bersaglio; la perdita cresce con la Strength.", "calc": "genericdamage"}, "Enhance INT": {"cost": 2, "range": "Touch", "type": "Passive", "duration": "Temporal", "effect": "Aumenta temporaneamente INT e quindi anche la Free INT del bersaglio.", "calc": "enhanceint"}, "Finger of Fire": {"cost": 3, "range": "Ranged", "type": "Active", "duration": "Temporal", "effect": "Crea un tendine di fuoco mobile. Danno base 1D6; Strength aggiuntiva può aumentare danno o numero di tendini.", "calc": "finger"}, "Geomancy": {"cost": 3, "range": "Ranged", "type": "Active", "duration": "Temporal", "effect": "Localizza una cosa o entità su una rappresentazione simbolica dell'area entro il Range.", "calc": "none"}, "Hasten Vessel": {"cost": 3, "range": "Ranged", "type": "Active", "duration": "Temporal", "effect": "Aumenta la velocità di una nave in base alla Strength.", "calc": "hasten"}, "Identify Otherworld Entity": {"cost": 3, "range": "Ranged", "type": "Active", "duration": "Temporal", "effect": "Fornisce informazioni su uno spirito; la quantità d'informazione cresce con la Strength.", "calc": "identifyother"}, "Identify Spell": {"cost": 3, "range": "Ranged", "type": "Instant", "duration": "Instant", "effect": "Identifica una spell; il dettaglio ottenuto cresce con la Strength.", "calc": "identifyspell"}, "Logical Clarity": {"cost": 2, "range": "Ranged", "type": "Passive", "duration": "Temporal", "effect": "Protegge da confusione mentale e Madness; su bersaglio non consenziente la Strength della spell deve superare il POW.", "calc": "none"}, "Logician": {"cost": 2, "range": "Self", "type": "Active", "duration": "Temporal", "effect": "Aumenta una Knowledge skill del 10% per punto di Strength, con limitazioni su Passion.", "calc": "logician"}, "Mend Flesh": {"cost": 3, "range": "Ranged", "type": "Passive", "duration": "Instant", "effect": "Cura una locazione; la guarigione cresce con la Strength.", "calc": "mend"}, "Moonfire": {"cost": 4, "range": "Ranged", "type": "Active", "duration": "Temporal", "effect": "Fuoco lunare in un'area; danno e raggio dell'area crescono con la Strength.", "calc": "moonfire"}, "Move Across Water": {"cost": 3, "range": "Ranged", "type": "Active", "duration": "Temporal", "effect": "Permette di muoversi sull'acqua; ogni punto di Strength consente un ulteriore essere o veicolo.", "calc": "watermove"}, "Neutralize Armor": {"cost": 2, "range": "Ranged", "type": "Passive", "duration": "Temporal", "effect": "Su un'arma, può ignorare l'armatura quando la Strength supera gli AP sulla resistance table.", "calc": "none"}, "Neutralize Magic": {"cost": 2, "range": "Ranged", "type": "Passive", "duration": "Temporal", "effect": "Neutralizza temporaneamente una spell con duration confrontando la propria Strength con quella della spell.", "calc": "none"}, "Neutralize Spirit Magic": {"cost": 2, "range": "Ranged", "type": "Passive", "duration": "Temporal", "effect": "Neutralizza spirit magic confrontando Strength con i punti delle magie interessate.", "calc": "none"}, "Pierce Veil": {"cost": 3, "range": "Ranged", "type": "Passive", "duration": "Temporal", "effect": "Permette al caster di percepire fonti di MP entro il Range; la Strength limita quanti MP può quantificare.", "calc": "pierce"}, "Preserve Item": {"cost": 2, "range": "Touch", "type": "Passive", "duration": "Temporal", "effect": "Preserva un oggetto; serve Strength sufficiente in rapporto all'ENC e conferisce anche protezione minima.", "calc": "none"}, "Protective Circle": {"cost": 2, "range": "Special", "type": "Passive", "duration": "Temporal", "effect": "Crea un cerchio magico: il raggio del cerchio è 1/10 del Range e può sostenere altre magie.", "calc": "circle"}, "Reveal Rune": {"cost": 2, "range": "Ranged", "type": "Active", "duration": "Temporal", "effect": "Rivela le Rune più forti del bersaglio; Strength maggiore ne rivela di più.", "calc": "reveal"}, "Rogue Wave": {"cost": 3, "range": "Ranged", "type": "Active", "duration": "Temporal", "effect": "Crea un'onda che danneggia una nave ripetutamente per la duration.", "calc": "genericdamage"}, "Solace of the Logical Mind": {"cost": 2, "range": "Ranged", "type": "Passive", "duration": "Temporal", "effect": "Difende da alterazioni mentali; su bersaglio non consenziente la Strength deve superare il POW e durante l’effetto non si possono invocare Passion o usarle per augment.", "calc": "none"}, "Speak to Mind": {"cost": 3, "range": "Ranged", "type": "Active", "duration": "Temporal", "effect": "Comunicazione mentale: ogni level di Strength consente una persona in contatto col caster.", "calc": "speak"}, "Spirit Warding": {"cost": 2, "range": "Ranged", "type": "Passive", "duration": "Temporal", "effect": "Protegge dal danno di spirit combat tramite confronto con la Strength.", "calc": "none"}, "Steal Breath": {"cost": 2, "range": "Ranged", "type": "Active", "duration": "Temporal", "effect": "Converte aria in MP ogni round; Strength aggiuntiva aumenta il volume e gli MP generabili.", "calc": "steal"}, "Stop Vessel": {"cost": 3, "range": "Ranged", "type": "Active", "duration": "Temporal", "effect": "Riduce la velocità di una nave di 1 nodo per level di Strength.", "calc": "stop"}, "Tap Body": {"cost": 2, "range": "Touch", "type": "Active", "duration": "Instant", "effect": "Converte permanentemente SIZ in MP; Strength aggiuntiva aumenta i punti di SIZ convertiti.", "calc": "tap"}, "Total Recall": {"cost": 2, "range": "Ranged", "type": "Passive", "duration": "Temporal", "effect": "Permette un ricordo perfetto; la profondità temporale raggiungibile cresce con la Strength.", "calc": "recall"}, "Ward Against Weapons": {"cost": 2, "range": "Ranged", "type": "Passive", "duration": "Temporal", "effect": "Il danno fisico deve superare la Strength dello spell sulla resistance table oppure non infligge danno.", "calc": "ward"}};
+const SPELLS=Object.entries(SPELLS_RAW).map(([name,x])=>({name,points:x.cost||x.base||1,effect:x.effect||'',desc:x.desc||'',raw:x}));
+const SPELL_ASSOC={"Accelerate Healing": {"runes": ["Fertility"], "tech": ["Command"]}, "Animate Dead": {"runes": ["Death", "Fertility"], "tech": ["Combine", "Command"]}, "Attract Magic": {"runes": ["Magic"], "tech": ["Command"]}, "Attract Missiles": {"runes": ["Air", "Movement"], "tech": ["Combine", "Command"]}, "Attract Spirits": {"runes": ["Spirit"], "tech": ["Command"]}, "Boon of Kargan Tor": {"runes": ["Death"], "tech": ["Summon"]}, "Call Cold": {"runes": ["Darkness"], "tech": ["Summon"]}, "Call Light": {"runes": ["Fire/Sky"], "tech": ["Summon"]}, "Calm Water": {"runes": ["Water", "Harmony"], "tech": ["Combine"]}, "Castback": {"runes": ["Magic", "Stasis"], "tech": ["Combine", "Command"]}, "Conflagration": {"runes": ["Fire/Sky"], "tech": ["Summon"]}, "Create Hallucination": {"runes": ["Illusion"], "tech": ["Combine"]}, "Create Image": {"runes": ["Illusion", "Fire/Sky"], "tech": ["Combine"]}, "Create Odor": {"runes": ["Illusion", "Air"], "tech": ["Combine"]}, "Create Sensation": {"runes": ["Illusion", "Earth"], "tech": ["Combine"]}, "Create Sound": {"runes": ["Illusion", "Darkness"], "tech": ["Combine"]}, "Create Taste": {"runes": ["Illusion", "Water"], "tech": ["Combine"]}, "Create Wall of Flames": {"runes": ["Fire/Sky"], "tech": ["Summon"]}, "Dampen Damage": {"runes": ["Death"], "tech": ["Dispel"]}, "Disappear": {"runes": ["Illusion", "Fire/Sky"], "tech": ["Combine", "Command"]}, "Dominate (humanoid)": {"runes": ["Man"], "tech": ["Command"]}, "Dominate (animal)": {"runes": ["Beast"], "tech": ["Command"]}, "Dominate (spirit)": {"runes": ["Spirit"], "tech": ["Command"]}, "Dominate (elemental)": {"runes": ["Spirit", "$ELEMENTAL"], "tech": ["Command"]}, "Drain Soul": {"runes": ["Magic"], "tech": ["Dispel"]}, "Enhance INT": {"runes": ["Fire/Sky"], "tech": ["Summon"]}, "Finger of Fire": {"runes": ["Fire/Sky", "Movement"], "tech": ["Combine"]}, "Geomancy": {"runes": ["Truth", "Earth"], "tech": ["Summon"]}, "Hasten Vessel": {"runes": ["Movement", "Water"], "tech": ["Combine"]}, "Identify Otherworld Entity": {"runes": ["Truth", "Spirit"], "tech": ["Command"]}, "Identify Spell": {"runes": ["Truth", "Magic"], "tech": ["Command"]}, "Logical Clarity": {"runes": ["Illusion"], "tech": ["Dispel"]}, "Logician": {"runes": ["Truth"], "tech": ["Summon"]}, "Magic Point Enchantment": {"runes": ["Magic"], "tech": ["Command"]}, "Mend Flesh": {"runes": ["Harmony", "Fertility"], "tech": ["Combine"]}, "Moonfire": {"runes": ["Moon", "Fire/Sky"], "tech": ["Combine", "Summon"]}, "Move Across Water": {"runes": ["Water", "Movement"], "tech": ["Combine"]}, "Neutralize Armor": {"runes": ["Stasis"], "tech": ["Dispel"]}, "Neutralize Magic": {"runes": ["Magic"], "tech": ["Dispel"]}, "Neutralize Spirit Magic": {"runes": ["Spirit"], "tech": ["Dispel"]}, "Open Seas": {"runes": ["Water"], "tech": ["Command"]}, "Pierce Veil": {"runes": ["Magic", "Truth"], "tech": ["Combine"]}, "Protective Circle": {"runes": ["Magic"], "tech": ["Command"]}, "Preserve Item": {"runes": ["Stasis"], "tech": ["Command"]}, "Reveal Rune": {"runes": ["Truth"], "tech": ["Command"]}, "Rogue Wave": {"runes": ["Water", "Disorder"], "tech": ["Combine"]}, "Solace of the Logical Mind": {"runes": ["Truth"], "tech": ["Command"]}, "Speak to Mind": {"runes": ["Truth", "Man"], "tech": ["Command"]}, "Spirit Warding": {"runes": ["Spirit"], "tech": ["Dispel"]}, "Steal Breath": {"runes": ["Air"], "tech": ["Tap"]}, "Stop Vessel": {"runes": ["Water", "Stasis"], "tech": ["Combine"]}, "Tap Body": {"runes": ["Man"], "tech": ["Tap"]}, "Total Recall": {"runes": ["Truth"], "tech": ["Summon"]}, "Ward Against Weapons": {"runes": ["Death"], "tech": ["Dispel"]}};
+const DESCRIPTIONS={};
+
+const strengthLabels=Array.from({length:50},(_,i)=>{
+ let s=i+1,d=s<=3?'1D3':s<=7?'1D6':s<=11?'2D6':s<=15?'3D6':s<=19?'4D6':`${5+Math.floor((s-20)/4)}D6`;
+ return `${s} — ${d}`;
+});
+const rawRanges=['10 m','20 m','30 m','50 m','80 m','130 m','210 m','340 m','550 m','1 km','1,5 km','2,5 km','4 km','6,5 km','10 km','15 km','25 km','40 km','65 km','100 km'];
+let ranges=[...rawRanges]; let a=65,b=100;
+for(let i=21;i<=50;i++){let c=a+b;a=b;b=c;let v=c<1000?`${Math.round(c/5)*5} km`:`${Math.round(c/100)*100} km`;ranges.push(v+' — HR');}
+const durs=['5 min','10 min','20 min','40 min','80 min','160 min','6 hours','12 hours','1 day','2 days','4 days','1 week','2 weeks','4 weeks','1 season','2 seasons','1 year','2 years','4 years','8 years'];
+for(let i=21;i<=50;i++) durs.push(`${8*Math.pow(2,Math.floor((i-20)/4))} years`);
+
+const $=id=>document.getElementById(id);
+function n(id){return Math.max(0,Number($(id).value)||0)}
+function getSpell(){
+ const name=$('spell').value;
+ return SPELLS.find(x=>(x.name||x.n)===name)||SPELLS[0];
+}
+function spellName(s){return s.name||s.n||'Spell'}
+function basePoints(s){return Number(s.points||s.base||s.cost||s.raw?.base||1)||1}
+function boolField(s,names,def=true){for(const k of names) if(k in s)return !!s[k];return def}
+function reqList(s){
+ let out=[];
+ const a=SPELL_ASSOC[spellName(s)]||SPELL_ASSOC[s.raw?.n];
+ if(a){if(Array.isArray(a.runes))out.push(...a.runes);if(Array.isArray(a.techniques))out.push(...a.techniques);if(Array.isArray(a.techs))out.push(...a.techs);if(Array.isArray(a.tech))out.push(...a.tech);}
+ for(const k of ['runes','rune','requirements','req','techniques','technique']){
+   const v=s[k]; if(Array.isArray(v)) out.push(...v); else if(typeof v==='string') out.push(...v.split(/[,+/]/).map(x=>x.trim()).filter(Boolean));
+ }
+ return [...new Set(out)].slice(0,5);
+}
+function isConflagration(s){return spellName(s).toLowerCase()==='conflagration'}
+
+function safeSummary(s){
+ const name=spellName(s);
+ const map={
+  'Conflagration':'Creates a stationary magical fire. Its heat/damage scales with Strength; the fire may ignite nearby combustible material.',
+  'Finger of Fire':'Creates a movable fiery tendril; greater Strength can improve its offensive effect.',
+  'Geomancy':'Locates a chosen thing or entity across an area determined by Range.',
+  'Mend Flesh':'Repairs physical injury; stronger castings heal more damage.',
+  'Moonfire':'Creates an area of lunar fire whose offensive effect grows with Strength.',
+  'Protective Circle':'Creates a prepared magical boundary that can hold and trigger compatible magic.',
+  'Logical Clarity':'Protects a subject from specified forms of mental confusion.',
+  'Logician':'Improves a Knowledge skill while the caster maintains the spell.',
+  'Reveal Rune':'Reveals information about a subject’s strongest Rune affinities.',
+  'Steal Breath':'Converts available air into usable magical energy.',
+  'Tap Body':'Drains bodily substance from a touched target and converts it into magical power.',
+  'Open Seas':'Supports Dormal-style magical sea travel; a special self-contained version also exists.',
+  'Magic Point Enhancement':'Creates enchanted capacity for storing magic points.',
+  'Summon (Otherworld creature)':'Summons an otherworld entity; stronger casting helps control what can be called.'
+ };
+ if(map[name]) return map[name];
+ const r=s.raw||{};
+ const pieces=[];
+ if(r.range==='Self') pieces.push('Affects the caster.');
+ else if(r.range==='Touch') pieces.push('Requires touch.');
+ else if(r.range==='Ranged') pieces.push('Works at sorcery Range.');
+ if(r.type) pieces.push(`${r.type} sorcery spell.`);
+ if(r.duration==='Instant') pieces.push('Its effect is instant.');
+ else if(r.duration==='Temporal') pieces.push('Its effect is temporal.');
+ pieces.push('Use the selected manipulation levels to calculate the final casting cost and time.');
+ return pieces.join(' ');
+}
+
+function damageFor(st){return st<=3?'1D3':st<=7?'1D6':st<=11?'2D6':st<=15?'3D6':st<=19?'4D6':`${5+Math.floor((st-20)/4)}D6`}
+function fillSelect(id,arr){
+ $(id).innerHTML=arr.map((x,i)=>`<option value="${i+1}">${x}</option>`).join('');
+}
+function init(){
+ $('spell').innerHTML=SPELLS.map(s=>`<option>${spellName(s)}</option>`).join('');
+ if([...$('spell').options].some(o=>o.value==='Conflagration')) $('spell').value='Conflagration';
+ fillSelect('strength',strengthLabels); fillSelect('range',ranges.map((x,i)=>`${i+1} — ${x}`)); fillSelect('duration',durs.map((x,i)=>`${i+1} — ${x}`));
+ $('strength').value='1';$('range').value='1';$('duration').value='1';
+ document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',render));
+ render();
+}
+function renderRequirements(s){
+ let req=reqList(s);
+ if(!req.length) req=['Requirement 1','Requirement 2'];
+ $('requirements').innerHTML=req.map((r,i)=>`<div><label>${r}</label><select class="mastery" data-req="${r}">
+ <option value="mastered">Mastered</option><option value="opposite">Opposite / Insight available</option><option value="unmastered">Usable unmastered</option><option value="missing">Unavailable</option></select></div>`).join('');
+ document.querySelectorAll('.mastery').forEach(e=>e.addEventListener('input',render));
+}
+let lastSpell='';
+function render(){
+ const s=getSpell(),name=spellName(s),house=$('house').checked;
+ if(name!==lastSpell){renderRequirements(s);lastSpell=name}
+ const canS=spellName(s)!=='Geomancy';
+ const canR=!['Self','Touch'].includes(s.raw?.range);
+ const canD=!['Instant'].includes(s.raw?.duration)&&s.raw?.type!=='Instant';
+ $('strength').disabled=!canS;$('range').disabled=!canR;$('duration').disabled=!canD;
+ const si=canS?Number($('strength').value):1,ri=canR?Number($('range').value):1,di=canD?Number($('duration').value):1;
+ const manip=(canS?si-1:0)+(canR?ri-1:0)+(canD?di-1:0);
+ const states=[...document.querySelectorAll('.mastery')].map(x=>x.value);
+ const missing=states.filter(x=>x==='missing').length;
+ const nonmaster=states.filter(x=>x==='unmastered'||x==='opposite').length;
+ const printed=basePoints(s);
+ // Chaosium Q&A, Mixed Mastered & Unmastered MP Costs:
+ // each required accessible-unmastered Rune/Technique costs 2 MP rather than 1 in the base spell.
+ // Added intensity is doubled ONCE (2 MP/level) if ANY required Rune/Technique is unmastered;
+ // it is not doubled again for every additional unmastered requirement.
+ const reqCount=Math.max(1,states.length);
+ const masteredCount=states.filter(x=>x==='mastered').length;
+ const accessibleUnmasteredCount=states.filter(x=>x==='unmastered'||x==='opposite').length;
+ const effectiveBase=(states.length ? masteredCount + accessibleUnmasteredCount*2 : printed);
+ const rawManipPer=accessibleUnmasteredCount>0?2:1;
+ // House Rule changes only manipulation MP to 1/level; base unmastered penalties remain.
+ const manipPer=house?1:rawManipPer;
+ const manipMp=manip*manipPer;
+ const totalMp=effectiveBase+manipMp;
+ const normalAvail=n('ownMp')+n('familiarMp')+n('trinketMp');
+ const spiritAvail=n('spiritMp');
+ const available=normalAvail+spiritAvail;
+ const fiOk=manip<=n('freeInt');
+ const mpOk=totalMp<=available;
+ const reqOk=missing===0;
+ const baseExtra=Math.max(0,totalMp-printed);
+ // RAW casting time: +2 SR for every MP used above the spell's printed/base cost.
+ let srExtra=house?manip:baseExtra*2;
+ // Spirit MP cost 2 SR per point under HR. Count only spirit MP actually needed after normal pool.
+ const spiritUsed=Math.max(0,totalMp-normalAvail);
+ if(house) srExtra+=spiritUsed*2;
+ let speed=0;
+ const inscribed=$('inscribed').value==='1';
+ if(house&&inscribed) speed=Math.min(4,n('speedPow'))*3;
+ if(!house)$('speedPow').value='0';
+ $('speedPow').disabled=!house||!inscribed;
+ const sr=Math.max(1,12+n('dexSr')+srExtra-speed);
+ const chance=Math.max(0,n('skill')+n('bonus')+n('sulfur')+n('medallion'));
+ const ok=reqOk&&fiOk&&mpOk;
+
+ $('mode').textContent=house?'HOUSE RULES':'RAW';
+ $('status').className='status '+(ok?'ok':'bad');
+ $('status').textContent=ok?'✓ Castable':'✕ Not castable';
+ $('mpTotal').textContent=totalMp+' MP';$('srTotal').textContent=sr+' SR';$('chance').textContent=chance+'%';$('fiUsed').textContent=manip+' / '+n('freeInt');
+ $('baseCost').textContent=effectiveBase+' MP';$('manipCost').textContent=`${manipMp} MP (${manip} levels × ${manipPer} MP)`;
+ $('normalAvail').textContent=normalAvail+' MP';$('spiritAvail').textContent=spiritAvail+' MP';$('dexOut').textContent=n('dexSr')+' SR';
+ $('extraSr').textContent=srExtra+' SR';$('speedOut').textContent=speed?`−${speed} SR`:'0 SR';
+
+ let reasons=[];
+ if(!reqOk)reasons.push('At least one required Rune/Technique is unavailable.');
+ if(!fiOk)reasons.push(`Manipulations ${manip}: exceed Free INT ${n('freeInt')}.`);
+ if(!mpOk)reasons.push(`Requires ${totalMp} MP, but only ${available}.`);
+ if(ok)reasons.push(`Cost ${totalMp} MP covered; manipulations ${manip}/${n('freeInt')}; requirements available.`);
+ if(accessibleUnmasteredCount>0) reasons.push(`${accessibleUnmasteredCount} required Rune/Technique element(s) are accessible but unmastered: base cost is 2 MP for each such element${house?'; House Rules keep manipulation at 1 MP/level.':'; RAW added intensity costs 2 MP/level.'}`);
+ $('why').className='reason '+(ok?'':'bad');$('why').innerHTML=reasons.join('<br>');
+
+ let tags=[`${printed} MP base`,`Strength ${canS?'✓':'—'}`,`Range ${canR?'✓':'—'}`,`Duration ${canD?'✓':'—'}`];
+ $('spellInfo').innerHTML=`<h3>${name}</h3><p>${safeSummary(s)}</p><div class="chips">${tags.map(x=>`<span class="chip">${x}</span>`).join('')}</div>`;
+ let desc=`<b>${name}</b> — ${safeSummary(s)} Base cost: ${printed} MP. ${canS?'Strength can be manipulated. ':'Strength is fixed. '}${canR?'Range can be manipulated. ':'Range is fixed. '}${canD?'Duration can be manipulated.':'Duration is fixed.'}`;
+ if(isConflagration(s)){
+   desc+=`<br><br><b>Chiarimento Conflagration:</b> Strength ${si} = ${damageFor(si)}. ${si<=3?'Candle-sized flame.':si<=7?'Torch-sized flame.':'Small forge-sized fire; above Strength 8, heat increases rather than area.'} The fire does not move but may spread. A small fire affects hit locations physically entering its area; for a standing human, both legs may be affected if both are in the fire. No POW vs POW roll is required to create the fire.`;
+ }
+ $('longDesc').innerHTML=desc;
+ $('manipHint').textContent=`Manipulations used: ${manip}. ${!canS?'Strength cannot be manipulated. ':''}${!canR?'Range cannot be manipulated. ':''}${!canD?'Duration cannot be manipulated. ':''}Range above 20 is a House Rule extension.`;
+}
+init();
+</script>
+</body></html>
